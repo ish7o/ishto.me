@@ -28,7 +28,7 @@
 html{-webkit-text-size-adjust:100%;background:#e9dfc8}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{
-  margin:0;color:var(--ink);font-family:var(--f-body);font-weight:500;overflow-x:clip;
+  margin:0;color:var(--txt,var(--ink));font-family:var(--f-body);font-weight:500;overflow-x:clip;
   /* warm cream painted plaster: fine grain tile + a few faint, very large unevenness patches (painted once) */
   background:
     radial-gradient(ellipse 55% 14% at 18% 9%,rgba(255,251,238,.5),transparent 72%),
@@ -45,8 +45,8 @@ img{display:block;max-width:100%}
 /* ───────── Header: lettering painted on the wall ───────── */
 .masthead{padding:clamp(16px,2.6vw,40px) var(--side) clamp(10px,2vw,24px)}
 .name{
-  margin:0;font:800 clamp(46px,11.6vw,124px)/.92 var(--f-body);letter-spacing:-.028em;color:var(--ink);
-  text-shadow:0 1px 0 rgba(255,255,255,.35); /* faint edge of the paint */
+  margin:0;font:800 clamp(46px,11.6vw,124px)/.92 var(--f-body);letter-spacing:-.028em;color:var(--name,var(--ink));
+  text-shadow:var(--name-sh,0 1px 0 rgba(255,255,255,.35)); /* faint edge of the paint */
 }
 .tagline{margin:.5rem 0 0;font-size:clamp(14px,1.5vw,17px);letter-spacing:.01em}
 .links{display:flex;flex-wrap:wrap;gap:0 clamp(16px,2.4vw,26px)}
@@ -66,14 +66,14 @@ img{display:block;max-width:100%}
 .piece{
   position:relative;flex:none;margin:0;width:calc(var(--w)*1vw);margin-left:calc(var(--ml,0)*1vw);
   container-type:inline-size;
-  transform:translate(calc(var(--dx,0)*1vw),calc(var(--dy,0)*1vw)) rotate(calc(var(--rot,0)*1deg));
+  transform:translate(calc(var(--dx,0)*1vw),calc(var(--dy,0)*1vw)) rotate(calc(var(--rot,0)*var(--tilt,1)*1deg));   /* --tilt: 0 = hangs dead straight (tile walls) */
 }
 .piece.off{visibility:hidden}
-.photo{display:block;width:100%;margin:0;padding:0;border:0;background:#cdbf9f;cursor:zoom-in;line-height:0;font:inherit;color:inherit;appearance:none;-webkit-appearance:none}
+.photo{display:block;width:100%;margin:0;padding:0;border:0;background:var(--ph,#cdbf9f);cursor:zoom-in;line-height:0;font:inherit;color:inherit;appearance:none;-webkit-appearance:none}
 .photo img{width:100%;height:auto}
 
 /* handwritten caption on the wall (tape, pin, string) */
-.cap-hand{margin:.4em 0 0 .15em;font:600 max(21px,5.8cqw)/1.04 var(--f-hand);color:var(--pen);transform:rotate(-.7deg);transform-origin:left top}
+.cap-hand{margin:.4em 0 0 .15em;font:600 max(21px,5.8cqw)/1.04 var(--f-hand);color:var(--cap,var(--pen));transform:rotate(calc(-.7deg*var(--tilt,1)));transform-origin:left top}
 .cap-hand span{display:block}
 .cap-hand .sub{font-size:.86em;opacity:.92}
 .cap-hand:empty{display:none}
@@ -127,7 +127,7 @@ img{display:block;max-width:100%}
   content:'';position:absolute;inset:0;pointer-events:none;
   box-shadow:inset 1px 1px 0 rgba(255,255,255,var(--hl,.3)),inset -1px -1px 0 rgba(0,0,0,.34),inset 0 0 0 calc(var(--fw)*.38) rgba(0,0,0,.045);
 }
-.mat{position:relative;background:#f7f4ec;padding:var(--mat);box-shadow:inset 2px 3px 5px rgba(40,25,10,.3),inset 0 0 0 1px rgba(0,0,0,.14)}
+.mat{position:relative;background:var(--matc,#f7f4ec);padding:var(--mat);box-shadow:inset 2px 3px 5px rgba(40,25,10,.3),inset 0 0 0 1px rgba(0,0,0,.14)}
 .mat .photo{position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.18),1px 1px 0 1px rgba(255,255,255,.7)}
 .mat .photo::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
 .cap-mat{
@@ -156,7 +156,7 @@ img{display:block;max-width:100%}
 .cord .c-tw3{stroke:#5a4630;stroke-width:1.2;stroke-dasharray:1.6 2;stroke-dashoffset:1.8;vector-effect:non-scaling-stroke} /* and dark strands */
 .cord .nl{fill:#4a3d33}
 .cord .nl-h{fill:rgba(255,255,255,.55)}
-.piece.hung{margin-top:calc(var(--cy)*1vw);margin-left:0;transform-origin:50% 0;transform:translateX(calc(var(--dx,0)*1vw)) rotate(calc(var(--rot,0)*1deg));z-index:1}
+.piece.hung{margin-top:calc(var(--cy)*1vw);margin-left:0;transform-origin:50% 0;transform:translateX(calc(var(--dx,0)*1vw)) rotate(calc(var(--rot,0)*var(--tilt,1)*1deg));z-index:1}
 .piece.hung .print{box-shadow:1px 2px 2px rgba(58,38,18,.24),4px 8px 11px rgba(58,38,18,.18),inset 0 0 0 1px rgba(60,40,20,.05)}
 /* wooden clothes peg: wrapper carries the drop shadow, ::before is the clipped wooden body, ::after the metal spring */
 .peg{position:absolute;z-index:3;left:50%;top:max(-20px,-4.8cqw);width:max(14px,3.5cqw);height:max(42px,11cqw);transform:translateX(-50%);pointer-events:none;
@@ -171,18 +171,11 @@ img{display:block;max-width:100%}
 .peg::after{content:'';position:absolute;left:-18%;right:-18%;top:30%;height:max(4px,1cqw);border-radius:2px;
   background:repeating-linear-gradient(90deg,#8d949b 0 2px,#4d5359 2px 3px),#6c737a;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 1px rgba(0,0,0,.3)}
 
-/* ── lived-in marks on the wall ── */
-.marks{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.mark{position:absolute;display:block}
-.nail{width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 40% 36%,rgba(50,32,14,.55) 0 28%,rgba(50,32,14,.2) 60%,transparent 70%);box-shadow:.5px 1px 0 rgba(255,255,255,.55)}
-.tape-ghost{width:clamp(46px,5.5vw,84px);height:clamp(14px,1.7vw,24px);transform:translate(-50%,0) rotate(var(--r,0deg));background:rgba(255,252,242,.55);box-shadow:0 0 0 1px rgba(196,174,128,.22),0 0 6px rgba(196,174,128,.16)}
-.ghost-frame{width:clamp(60px,9vw,150px);aspect-ratio:3/4;transform:rotate(var(--r,0deg));background:rgba(255,252,242,.34);box-shadow:0 0 0 clamp(2px,.3vw,4px) rgba(188,166,120,.1),inset 0 0 14px rgba(255,255,255,.28)}
-
 /* ───────── Footer: note + baseboard ───────── */
 .foot{position:relative;z-index:1;padding-top:clamp(10px,3vw,40px)}
 .note{
   position:relative;width:min(92vw,700px);margin:0 auto clamp(46px,7vw,86px);padding:clamp(24px,4.4vw,44px);
-  background:#fffdf5;color:var(--ink);transform:rotate(-.8deg);box-shadow:var(--sh);outline:none;
+  background:#fffdf5;color:var(--ink);transform:rotate(calc(-.8deg*var(--tilt,1)));box-shadow:var(--sh);outline:none;
 }
 .tape-note{--tx:50%;--ty:-14px;--tw:92px;--th:30px;--tr:-2deg;--clip:polygon(0 0,3% 22%,0 48%,4% 74%,1% 100%,100% 100%,97% 78%,100% 52%,96% 24%,99% 0)}
 .hand{font-family:var(--f-hand);font-weight:600;margin:0;line-height:1}

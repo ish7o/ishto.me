@@ -40,6 +40,7 @@ const vars = {
   url: esc(config.siteUrl.replace(/\/$/, '') + '/'),
   ogImage: esc(config.siteUrl.replace(/\/$/, '') + '/og.jpg'),
   cssVer: await ver('site/style.css'),
+  wallsVer: await ver('site/walls.css'),
   jsVer: await ver('site/app.js'),
   data,
 };

@@ -8,6 +8,7 @@
     "images": "node scripts/images.mjs",
     "page": "node scripts/page.mjs",
     "texture": "node scripts/texture.mjs",
+    "walls": "node scripts/walls.mjs",
     "build": "node scripts/images.mjs && node scripts/page.mjs",
     "dev": "python3 -m http.server 8787 -d site"
   },

@@ -37,6 +37,11 @@
     const rest = [(p.venue || '').trim(), fmtDate(p.date)].filter(Boolean).join(' · ');
     return { band, rest };
   }
+  // Captions on the wall: nothing at all unless there is a band or a venue (a date alone is noise).
+  // The lightbox still uses captionParts, so a date-only photo shows its date there.
+  function wallCaption(p) {
+    return (p.band || '').trim() || (p.venue || '').trim() ? captionParts(p) : { band: '', rest: '' };
+  }
   function altText(p, i) {
     if (p.alt) return p.alt;
     const { band, venue } = { band: (p.band || '').trim(), venue: (p.venue || '').trim() };
@@ -119,7 +124,8 @@
   }
 
   const TAPE_COLORS = ['#ecdca0', '#efe2b4', '#e6d28f', '#f0e6c4', '#e9d9a6'];
-  function addTape(parent, r) {
+  function addTape(parent, r, seed) {
+    const gaffer = rng(seed + ':gaffer');                   // separate stream: never shifts the cream look
     const corners = r() < 0.62;
     const strips = corners ? [['3.2cqw', 'left'], ['calc(100% - 3.2cqw)', 'right']] : [['50%', 'mid']];
     for (const [x, kind] of strips) {
@@ -129,6 +135,7 @@
       t.style.cssText = `--tx:${x};--ty:${-(h * 0.55).toFixed(2)}cqw;--tw:${w.toFixed(1)}cqw;--th:${h.toFixed(1)}cqw;--tr:${ang.toFixed(1)}deg;`
         + `--tc:${TAPE_COLORS[Math.floor(r() * TAPE_COLORS.length)]};--to:${(0.82 + r() * 0.12).toFixed(2)};`
         + `--wp:${(15 + r() * 70).toFixed(0)}%;--wa:${(78 + r() * 34).toFixed(0)}deg;--clip:${tornPolygon(r)}`;
+      t.dataset.k = gaffer() < 0.3 ? 's' : 'b';             // gaffer colour on dark walls: silver or black (walls.css)
     }
   }
 
@@ -138,7 +145,7 @@
     const sign = r() < 0.5 ? -1 : 1;
     const rot = sign * (0.5 + r() * 1.5);                    // ±0.5° … 2°
     const alt = altText(p, i);
-    const { band, rest } = captionParts(p);
+    const { band, rest } = wallCaption(p);
     const eager = i < firstScreenCount;
 
     const root = el('div', 'piece');
@@ -169,7 +176,7 @@
       if (rest) el('span', '', c).textContent = rest;
     } else {
       const print = el('div', 'print', root);
-      if (mount === 'tape') addTape(print, r);
+      if (mount === 'tape') addTape(print, r, p.file);
       if (mount === 'pin') {
         const px = `${(50 + (r() - 0.5) * 8).toFixed(1)}%`;
         el('span', 'dimple', print).style.setProperty('--px', px);        // pressure dimple in the paper
@@ -405,7 +412,8 @@
 
   function sourceBox(pc) {
     const b = pc.btn.getBoundingClientRect();
-    return { cx: b.left + b.width / 2, cy: b.top + b.height / 2, w: pc.btn.offsetWidth, rot: pc.rot };
+    const tilt = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tilt'));   // 0 on tile walls
+    return { cx: b.left + b.width / 2, cy: b.top + b.height / 2, w: pc.btn.offsetWidth, rot: pc.rot * (Number.isNaN(tilt) ? 1 : tilt) };
   }
   function flipTransform(box, frame) {
     const f = frame.getBoundingClientRect();

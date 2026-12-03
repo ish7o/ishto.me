@@ -1,0 +1,134 @@
+/* ───────────────────────────────────────────────────────────────────────────
+ * Wall variants. The active one is <html data-wall="…"> (set in <head> before first paint).
+ *   cream        no rules here: it is the base look in style.css
+ *   backstage    dark painted wall
+ *   tiles-black  black glossy subway tiles
+ *   tiles-grime  dirty light tiles, dimly lit
+ * Sections: [shared dark] = everything that is not cream, then one section per variant.
+ * tiles-black has no silver tape on purpose: the silver rule only matches backstage and tiles-grime.
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+:root{--tw:64px;--th:32px}                                    /* subway tile size (css px) */
+@media (max-width:639px){:root{--tw:48px;--th:24px}}
+
+/* ═════════ [shared dark]: backstage, tiles-black, tiles-grime ═════════ */
+[data-wall]:not([data-wall=cream]){
+  --txt:#b9b5ac;                                              /* tagline, links, baseboard text */
+  --name:#ece6da;                                             /* bone-coloured name */
+  --name-sh:0 2px 0 rgba(0,0,0,.5);
+  --cap:#f1efe8;                                              /* white paint-marker captions */
+  --ph:#232227;                                               /* photo placeholder before it loads */
+  --matc:#e8e3d4;                                             /* mats: warm off-white, dimmer than the print border */
+  --focus:#e8c27a;
+  --sh:1px 2px 3px rgba(0,0,0,.6),9px 15px 30px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.06);
+}
+
+/* prints: bigger, softer, darker shadow + a faint rim so they separate from the wall */
+[data-wall]:not([data-wall=cream]) .print{
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),2px 3px 4px rgba(0,0,0,.55),8px 14px 28px rgba(0,0,0,.65),inset 0 0 0 1px rgba(60,40,20,.05);
+}
+[data-wall]:not([data-wall=cream]) .piece.hung .print{
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),2px 3px 4px rgba(0,0,0,.5),6px 12px 24px rgba(0,0,0,.6),inset 0 0 0 1px rgba(60,40,20,.05);
+}
+/* handwritten wall captions read as paint marker, with a hair of shadow for contrast on busy walls */
+[data-wall]:not([data-wall=cream]) .cap-hand{text-shadow:0 1px 2px rgba(0,0,0,.6),0 0 6px rgba(0,0,0,.35)}
+
+/* gaffer tape: matte black cloth, no shine, no see-through; torn ends come from the clip-path as before */
+[data-wall]:not([data-wall=cream]) .tape{
+  mix-blend-mode:normal;opacity:.97;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.07) 0,rgba(255,255,255,0) 10%,rgba(0,0,0,0) 85%,rgba(0,0,0,.3) 100%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),                    /* cloth weave */
+    repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px),
+    #2a2a2d;
+}
+[data-wall=backstage] .tape[data-k=s],[data-wall=tiles-grime] .tape[data-k=s]{                           /* the odd strip of silver gaffer */
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.18) 0,rgba(255,255,255,0) 10%,rgba(0,0,0,0) 85%,rgba(0,0,0,.28) 100%),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 3px),
+    #8c8f93;
+}
+
+/* pins: only colours that read on dark (red, white, yellow) */
+[data-wall]:not([data-wall=cream]) .pin-blue{--pcl:#f27a6c;--pc:#cf3329;--pcd:#7e1c16}
+[data-wall]:not([data-wall=cream]) .pin-green{--pcl:#fbe27a;--pc:#e5b629;--pcd:#9a6f0a}
+[data-wall]:not([data-wall=cream]) .pin-black{--pcl:#ffffff;--pc:#ebe7da;--pcd:#a39c8a}
+
+/* frames: the four class names stay (so photos.json "frame" values keep working), the materials change */
+[data-wall]:not([data-wall=cream]) .f-oak{--fw:1.5cqw;--hl:.12;                                          /* black-stained wood, thin */
+  --wood:linear-gradient(100deg,rgba(255,255,255,.05),transparent 40%,rgba(0,0,0,.2) 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,transparent 0 19px,rgba(0,0,0,.35) 19px 21px),#1d1a18}
+[data-wall]:not([data-wall=cream]) .f-walnut{--fw:2.7cqw;--hl:.14;                                       /* dark walnut, medium */
+  --wood:linear-gradient(100deg,rgba(255,200,150,.07),transparent 40%,rgba(0,0,0,.18) 70%,rgba(255,200,150,.04)),repeating-linear-gradient(90deg,rgba(255,200,150,.06) 0 1px,transparent 1px 5px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(0,0,0,.2) 23px 25px),#3b281c}
+[data-wall]:not([data-wall=cream]) .f-black{--fw:1.3cqw;--hl:.1;                                         /* matte black metal, thin */
+  --wood:linear-gradient(100deg,rgba(255,255,255,.04),transparent 50%,rgba(255,255,255,.02)),#161617}
+[data-wall]:not([data-wall=cream]) .f-pale{--fw:1.6cqw;--hl:.22;                                         /* brushed dark aluminium, thin */
+  --wood:linear-gradient(100deg,rgba(255,255,255,.12),transparent 35%,rgba(0,0,0,.14) 70%,rgba(255,255,255,.07)),repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.05) 1px 2px),#585c61}
+
+/* string: dark twine, black pegs */
+[data-wall]:not([data-wall=cream]) .cord .c-sh{stroke:rgba(0,0,0,.55)}
+[data-wall]:not([data-wall=cream]) .cord .c-tw{stroke:#47423b}
+[data-wall]:not([data-wall=cream]) .cord .c-tw2{stroke:#6a6358}
+[data-wall]:not([data-wall=cream]) .cord .c-tw3{stroke:#26231f}
+[data-wall]:not([data-wall=cream]) .cord .nl{fill:#8d8a84}
+[data-wall]:not([data-wall=cream]) .cord .nl-h{fill:rgba(255,255,255,.7)}
+[data-wall]:not([data-wall=cream]) .peg{filter:drop-shadow(1px 2px 1px rgba(0,0,0,.6)) drop-shadow(3px 6px 4px rgba(0,0,0,.4))}
+[data-wall]:not([data-wall=cream]) .peg::before{
+  background:
+    linear-gradient(90deg,transparent 0 47%,rgba(0,0,0,.85) 47% 53%,transparent 53%) 0 46%/100% 54% no-repeat,
+    linear-gradient(90deg,rgba(255,255,255,.12),transparent 40%,rgba(0,0,0,.25)),
+    repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 1px,transparent 1px 4px),
+    #1f1d1c;
+}
+
+/* footer note stays a white sheet of paper; the tape on it is gaffer */
+
+/* lightbox: stronger dim so the opened photo separates from a dark page */
+[data-wall]:not([data-wall=cream]) .lb-backdrop{background:rgba(5,5,7,.95)}
+
+/* ═════════ backstage: dark painted wall ═════════ */
+[data-wall=backstage]{background:#141315;--tilt:1}
+[data-wall=backstage] body{
+  background:
+    radial-gradient(ellipse 55% 14% at 18% 9%,rgba(255,236,214,.04),transparent 72%),
+    radial-gradient(ellipse 50% 12% at 80% 40%,rgba(210,220,255,.03),transparent 72%),
+    radial-gradient(ellipse 60% 14% at 30% 66%,rgba(255,236,214,.035),transparent 72%),
+    url(wall-dark.webp) #1a191c;
+}
+[data-wall=backstage] .baseboard{
+  color:var(--txt);background:linear-gradient(#37353d 0,#2b2930 5px,#26242a 15px,#222025 72%,#1c1b1f 100%);
+  border-top:1px solid rgba(255,255,255,.12);box-shadow:0 -4px 12px -3px rgba(0,0,0,.65);
+}
+[data-wall=backstage] .floor{
+  background:linear-gradient(90deg,transparent 0 187px,rgba(255,255,255,.06) 187px 189px,transparent 189px 352px,rgba(255,255,255,.06) 352px 354px,transparent 354px) 0 0/461px 100%,
+    linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,0) 60%),#121114;
+}
+
+/* ═════════ tiles-*: shared (tile size, straight hanging, floor-tile strip) ═════════ */
+:root[data-wall^=tiles]{--tilt:0;--txt:#d6d2c9}
+[data-wall^=tiles] .tagline,[data-wall^=tiles] .links a{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.6)}   /* thin text over grout lines */
+[data-wall^=tiles] .baseboard{
+  color:var(--txt);border-top:0;box-shadow:0 -3px 10px -3px rgba(0,0,0,.6);
+  background:linear-gradient(#a5a8ad 0,#73767b 2px,#3d3e42 3px,#202023 4px,#18181b 100%);          /* aluminium edge trim, then the dark floor */
+}
+[data-wall^=tiles] .floor{
+  background:
+    linear-gradient(90deg,#46464a 0 2px,transparent 2px) 0 0/48px 100%,                           /* floor tiles: 48px square, dark, grey grout */
+    linear-gradient(#46464a 0 2px,transparent 2px) 0 0/100% 26px,
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0) 70%),#121214;
+}
+
+/* ═════════ tiles-black: club bathroom, black glossy tiles, light grey grout ═════════ */
+[data-wall=tiles-black]{background:#2a2a2c}
+[data-wall=tiles-black] body{background:url(tiles-black.svg) 0 0/calc(var(--tw)*10) calc(var(--th)*12) #2a2a2c}
+
+/* ═════════ tiles-grime: dirty light tiles, one weak bulb ═════════ */
+:root[data-wall=tiles-grime]{background:#2a2a2a;--name-sh:0 1px 0 rgba(0,0,0,.7),0 0 16px rgba(0,0,0,.6)}
+[data-wall=tiles-grime] body{background:url(tiles-grime.svg) 0 0/calc(var(--tw)*10) calc(var(--th)*12) #2a2a2a}
+/* the bulb: fixed, behind photos/header/footer (they sit at z-index 1), so only the wall is dimmed and prints keep true colour */
+[data-wall=tiles-grime] body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 78% 72% at 50% 40%,rgba(8,6,3,.2) 0,rgba(8,6,3,.4) 40%,rgba(3,2,1,.86) 100%);
+}
+[data-wall=tiles-grime] .masthead{position:relative;z-index:1}
+:root[data-wall=tiles-grime]{--txt:#e0dcd2}
