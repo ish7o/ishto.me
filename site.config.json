@@ -1,0 +1,9 @@
+{
+  "name": "Lorem Ipsum",
+  "city": "Lorem",
+  "instagram": "lorem_ipsum",
+  "email": "lorem@ipsum.example",
+  "about": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+  "bands": ["Lorem", "Ipsum", "Dolor", "Sit Amet", "Consectetur"],
+  "siteUrl": "https://ishto.me"
+}

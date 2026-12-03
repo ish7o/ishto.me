@@ -1,0 +1,22 @@
+{
+  "name": "the-photo-wall",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Concert photography portfolio: a wall with photos hung on it.",
+  "scripts": {
+    "images": "node scripts/images.mjs",
+    "page": "node scripts/page.mjs",
+    "texture": "node scripts/texture.mjs",
+    "build": "node scripts/images.mjs && node scripts/page.mjs",
+    "dev": "python3 -m http.server 8787 -d site"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@fontsource/archivo": "^5.0.0",
+    "@fontsource/caveat": "^5.0.0",
+    "@fontsource/ibm-plex-mono": "^5.0.0",
+    "exifr": "^7.1.3",
+    "sharp": "^0.35.6"
+  }
+}

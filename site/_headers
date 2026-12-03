@@ -1,0 +1,8 @@
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/wall.webp
+  Cache-Control: public, max-age=31536000
+/og.jpg
+  Cache-Control: public, max-age=3600
