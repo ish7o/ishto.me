@@ -137,7 +137,7 @@ section {
 }
 
 .greeting {
-  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  font-size: clamp(1.1rem, 1.3vw, 1.2rem);
   font-weight: 300;
   color: var(--muted);
   text-wrap: balance;
@@ -155,23 +155,24 @@ section {
 
 .about .line {
   margin-top: clamp(2rem, 3.5vw, 3rem);
-  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  max-width: 28rem;
+  font-size: clamp(1.3rem, 1.85vw, 1.7rem);
   font-weight: 300;
-  letter-spacing: -0.03em;
-  line-height: 1.35;
+  line-height: 1.5;
+  color: var(--muted);
   text-wrap: balance;
 }
 
 .contact {
-  margin-top: clamp(2rem, 3.5vw, 3rem);
-  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
-  font-weight: 300;
-  color: var(--muted);
+  margin-top: 2rem;
+  font-size: clamp(1.3rem, 1.85vw, 1.7rem);
+  font-weight: 400;
+  color: var(--ink);
 }
 
 .contact + .contact-links {
-  margin-top: 0.85rem;
-  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+  margin-top: 0.75rem;
+  font-size: clamp(1.1rem, 1.35vw, 1.25rem);
   font-weight: 300;
 }
 
