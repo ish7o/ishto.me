@@ -60,10 +60,15 @@ a {
   margin-inline: auto;
 }
 
-.about-me-inner,
-.footer {
+.about-me-inner {
   width: 100%;
   max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.footer {
+  width: 100%;
+  max-width: var(--measure-wide);
   margin-inline: auto;
 }
 
@@ -131,8 +136,7 @@ section {
   flex: 0 1 38rem;
 }
 
-.about p,
-.about h1 {
+.about .greeting {
   margin: 0;
 }
 
@@ -154,7 +158,7 @@ section {
 }
 
 .about .line {
-  margin-top: clamp(2rem, 3.5vw, 3rem);
+  margin: clamp(2rem, 3.5vw, 3rem) 0 0;
   max-width: 28rem;
   font-size: clamp(1.3rem, 1.85vw, 1.7rem);
   font-weight: 300;
@@ -164,7 +168,7 @@ section {
 }
 
 .contact {
-  margin-top: 2rem;
+  margin: 1.25rem 0 0;
   font-size: clamp(1.3rem, 1.85vw, 1.7rem);
   font-weight: 400;
   color: var(--ink);
@@ -436,17 +440,13 @@ section {
 .footer {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 0.75rem 1rem;
   border-top: 1px solid var(--edge);
   padding: clamp(2.5rem, 4vw, 3.5rem) var(--gutter);
   font-size: 0.9rem;
   color: var(--muted);
-}
-
-.footer p {
-  margin: 0;
 }
 
 @media (min-width: 900px) {
@@ -488,6 +488,11 @@ section {
     flex-direction: column;
     align-items: flex-start;
     gap: clamp(2rem, 5vw, 3rem);
+  }
+
+  .about {
+    flex: 0 0 auto;
+    width: min(100%, 38rem);
   }
 
   .hero-photos {
