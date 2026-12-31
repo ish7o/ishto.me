@@ -1,9 +1,8 @@
-const frames = [...document.querySelectorAll(".frame")];
+const frames = [...document.querySelectorAll(".gallery .frame")];
 const dialog = document.querySelector(".lightbox");
 const image = dialog.querySelector(".lightbox__image");
 const captionEl = dialog.querySelector(".lightbox__caption");
 const countEl = dialog.querySelector(".lightbox__count");
-const source = dialog.querySelector(".lightbox__source");
 let current = 0;
 let trigger = null;
 
@@ -13,8 +12,9 @@ function show(index) {
   const thumb = frame.querySelector("img");
   image.src = thumb.getAttribute("src");
   image.alt = thumb.alt;
-  source.href = frame.getAttribute("href");
-  captionEl.textContent = thumb.alt || frame.getAttribute("href").split("/").pop();
+  const caption = thumb.alt || frame.getAttribute("href").split("/").pop();
+  captionEl.textContent = caption;
+  captionEl.title = caption;
   countEl.textContent = `(${current + 1} / ${frames.length})`;
 }
 

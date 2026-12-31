@@ -323,8 +323,16 @@ section {
   padding-bottom: 2rem;
 }
 
-.portraits .frame {
+.portraits .portrait {
+  display: block;
+  overflow: hidden;
   box-shadow: 0 22px 50px rgb(0 0 0 / 0.55);
+}
+
+.portraits .portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .portrait--drum {
@@ -346,10 +354,10 @@ section {
   margin-bottom: 0;
 }
 
-/* Lightbox */
+/* Lightbox — fixed frame and fixed control positions across every photo */
 .lightbox {
   width: min(94vw, 1100px);
-  max-height: 94svh;
+  height: min(94svh, 960px);
   margin: auto;
   padding: 0;
   border: 1px solid var(--edge);
@@ -365,73 +373,77 @@ section {
 
 .lightbox[open] {
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: minmax(0, 1fr) auto;
 }
 
 .lightbox__stage {
   display: grid;
   place-items: center;
   min-height: 0;
-  max-height: 82svh;
   overflow: hidden;
 }
 
 .lightbox__image {
   display: block;
   max-width: 100%;
-  max-height: 82svh;
+  max-height: 100%;
   width: auto;
   height: auto;
+  object-fit: contain;
 }
 
 .lightbox__bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
   gap: 0.75rem 1rem;
-  padding: 0.85rem 1.1rem;
+  min-height: 4.25rem;
+  padding: 0.75rem 1.1rem;
   border-top: 1px solid var(--edge);
   font-size: 0.9rem;
   color: var(--muted);
 }
 
 .lightbox__meta {
-  display: inline-flex;
+  display: flex;
   align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
+  gap: 0.75rem;
   min-width: 0;
 }
 
 .lightbox__caption {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: var(--ink);
 }
 
 .lightbox__count {
+  flex: none;
   font-variant-numeric: tabular-nums;
 }
 
 .lightbox__controls {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.5rem;
 }
 
-.lightbox button,
-.lightbox__source {
+.lightbox button {
   appearance: none;
   border: 1px solid var(--edge);
   background: transparent;
   color: var(--ink);
   font: inherit;
+  white-space: nowrap;
+  min-height: 2.75rem;
   padding: 0.4rem 0.8rem;
   cursor: pointer;
 }
 
-.lightbox button:hover,
-.lightbox__source:hover {
+.lightbox button:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -521,16 +533,18 @@ section {
   }
 
   .lightbox__bar {
-    flex-direction: column;
-    align-items: stretch;
+    grid-template-columns: 1fr;
+    row-gap: 0.6rem;
+    padding: 0.75rem 0.9rem;
   }
 
   .lightbox__controls {
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .lightbox__source {
-    display: none;
+  .lightbox button {
+    padding: 0.4rem 0.3rem;
   }
 }
 
