@@ -158,19 +158,19 @@ section {
 }
 
 .about .line {
-  margin: clamp(2rem, 3.5vw, 3rem) 0 0;
+  margin: clamp(1rem, 3.5vw, 2rem) 0 0 0;
   max-width: 28rem;
   font-size: clamp(1.3rem, 1.85vw, 1.7rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--muted);
   text-wrap: balance;
 }
 
 .contact {
-  margin: 1.25rem 0 0;
+  margin: .5rem 0 2rem 0;
   font-size: clamp(1.3rem, 1.85vw, 1.7rem);
-  font-weight: 400;
+  font-weight: 700;
   color: var(--ink);
 }
 
@@ -182,16 +182,15 @@ section {
 
 .contact-links {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
 }
 
 .contact-links a {
-  display: grid;
-  grid-template-columns: 1.5rem auto;
+  display: inline-flex;
   align-items: center;
-  column-gap: 0.5rem;
+  gap: 0.25em;
   color: var(--ink);
   text-decoration: none;
 }
@@ -203,9 +202,11 @@ section {
 }
 
 .contact-icon {
-  width: 1em;
-  height: 1em;
-  justify-self: start;
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  /* Nudge down to the optical centre of Lato's lowercase glyphs. */
+  transform: translateY(0.1em);
 }
 
 .contact-links a:hover {
@@ -218,22 +219,32 @@ section {
   flex: 0 1 auto;
 }
 
-.hero-photos img {
+.hero-photos .hero-frame {
   display: block;
   width: clamp(15rem, 27vw, 27rem);
-  height: auto;
   margin: -6px;
   border: 1px solid var(--edge);
   box-shadow: 0 22px 50px rgb(0 0 0 / 0.55);
   animation: settle 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.hero-photos img:first-child {
+.hero-photos .hero-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 0.35s ease;
+}
+
+.hero-photos .hero-frame:hover img {
+  filter: brightness(1.06);
+}
+
+.hero-photos .hero-frame:first-child {
   transform: rotate(-3deg);
   animation-name: settle-left;
 }
 
-.hero-photos img:nth-child(2) {
+.hero-photos .hero-frame:nth-child(2) {
   transform: rotate(4deg);
   margin-left: -8%;
   animation-name: settle-right;
@@ -528,18 +539,26 @@ section {
     width: min(100%, 38rem);
   }
 
-  .hero-photos img {
+  .hero-photos .hero-frame {
     width: 47%;
   }
 }
 
 @media (max-width: 540px) {
-  .hero-photos img {
+  .hero-photos .hero-frame {
     width: 50%;
   }
 }
 
 @media (max-width: 540px) {
+  .contact-links {
+    column-gap: 0.5rem;
+  }
+
+  .contact-links a {
+    gap: 0.2em;
+  }
+
   .frames {
     grid-template-columns: 1fr;
   }
@@ -569,8 +588,12 @@ section {
     scroll-behavior: auto;
   }
 
-  .hero-photos img {
+  .hero-photos .hero-frame {
     animation: none;
+  }
+
+  .hero-photos .hero-frame img {
+    transition: none;
   }
 
   .frame img {

@@ -1,4 +1,4 @@
-const frames = [...document.querySelectorAll(".gallery .frame")];
+const frames = [...document.querySelectorAll(".gallery .frame, .hero-photos .hero-frame")];
 const dialog = document.querySelector(".lightbox");
 const image = dialog.querySelector(".lightbox__image");
 const captionEl = dialog.querySelector(".lightbox__caption");
