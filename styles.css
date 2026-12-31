@@ -191,6 +191,13 @@ section {
   text-decoration-color: var(--accent);
 }
 
+.contact-icon {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.4em;
+  vertical-align: -0.12em;
+}
+
 .contact-links a:hover {
   color: var(--accent);
 }
