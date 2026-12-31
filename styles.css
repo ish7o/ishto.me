@@ -182,20 +182,30 @@ section {
 
 .contact-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
 }
 
 .contact-links a {
+  display: grid;
+  grid-template-columns: 1.5rem auto;
+  align-items: center;
+  column-gap: 0.5rem;
   color: var(--ink);
+  text-decoration: none;
+}
+
+.contact-links a span {
+  text-decoration: underline;
   text-decoration-color: var(--accent);
+  text-underline-offset: 0.25em;
 }
 
 .contact-icon {
   width: 1em;
   height: 1em;
-  margin-right: 0.4em;
-  vertical-align: -0.12em;
+  justify-self: start;
 }
 
 .contact-links a:hover {
